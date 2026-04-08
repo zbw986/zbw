@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>张博文 | 乒乓球运动员 · 川外乒协会长</title>
+    <!-- 引入Google Fonts提升字体质感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f5f7fc 0%, #e9eef4 100%);
+            color: #1e2a3e;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* 卡片通用样式 */
+        .card {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.02);
+            padding: 1.8rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 40px -16px rgba(0,0,0,0.15);
+        }
+
+        /* 头部区域 - 英雄区 */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: center;
+            background: linear-gradient(135deg, #ffffff 0%, #fef9f0 100%);
+            border-radius: 2.5rem;
+            padding: 2rem 2rem;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.08);
+        }
+        .hero-info {
+            flex: 2;
+            min-width: 240px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #1e3a5f;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+        .hero-info h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #1e2f3f, #2c5a7a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #2c5f8a;
+            margin-bottom: 1rem;
+            border-left: 4px solid #f5b042;
+            padding-left: 1rem;
+        }
+        .details-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+        .detail-item {
+            background: #f0f4f9;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .detail-item i {
+            color: #e67e22;
+            width: 1.2rem;
+        }
+        .hero-stats {
+            flex: 1.2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            text-align: center;
+            min-width: 110px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .stat-number {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #e67e22;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #4a627a;
+        }
+
+        /* 偶像区 */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title i {
+            background: #e67e22;
+            color: white;
+            border-radius: 50%;
+            padding: 8px;
+            font-size: 1.2rem;
+            width: 42px;
+            text-align: center;
+        }
+        .idols-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .idol-card {
+            flex: 1;
+            min-width: 140px;
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.2rem 0.8rem;
+            text-align: center;
+            transition: all 0.2s;
+            border-bottom: 3px solid #f5b042;
+        }
+        .idol-card i {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #2c5a7a;
+        }
+        .idol-card h3 {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        .idol-card p {
+            font-size: 0.8rem;
+            color: #5c6f87;
+        }
+
+        /* 成就网格 */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .achievement-item {
+            background: #ffffffdd;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.2s;
+            border: 1px solid #e9edf2;
+        }
+        .achievement-year {
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: #1e3a5f;
+            color: white;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            min-width: 70px;
+            text-align: center;
+        }
+        .achievement-desc {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #1f2e3f;
+        }
+        .achievement-desc i {
+            color: #e67e22;
+            margin-right: 5px;
+        }
+        .badge-champion {
+            background: #ffd96633;
+            border-left: 4px solid #f5b042;
+        }
+
+        /* 双区并列: 协会+裁判 */
+        .double-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        .info-panel {
+            flex: 1;
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+        .info-panel h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        /* 底部 */
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #5f6f82;
+            border-top: 1px solid #dce3ec;
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1.2rem;
+            }
+            .hero-info h1 {
+                font-size: 2.4rem;
+            }
+            .tagline {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* 点缀圆点 */
+        .bg-sport-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.2;
+            background-image: radial-gradient(#2c5a7a 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        button, a {
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-sport-pattern"></div>
+<div class="container">
+    <!-- 英雄区：个人信息 -->
+    <div class="hero">
+        <div class="hero-info">
+            <span class="hero-badge"><i class="fas fa-table-tennis"></i> 国家业余运动健将 · 二级裁判</span>
+            <h1>张博文</h1>
+            <div class="tagline">🏓 球不落地，永不放弃 | 川外乒协会长 · 男单一号</div>
+            <div class="details-list">
+                <span class="detail-item"><i class="fas fa-map-marker-alt"></i> 陕西榆林 → 重庆</span>
+                <span class="detail-item"><i class="fas fa-university"></i> 四川外国语大学</span>
+                <span class="detail-item"><i class="fas fa-calendar-alt"></i> 21岁 · 男生</span>
+                <span class="detail-item"><i class="fas fa-heart"></i> 乒乓 · 篮球 · 音乐</span>
+            </div>
+            <div class="details-list">
+                <span class="detail-item"><i class="fas fa-flag-checkered"></i> 全国乒乓球业余运动健将</span>
+                <span class="detail-item"><i class="fas fa-whistle"></i> 国家二级乒乓球裁判员</span>
+                <span class="detail-item"><i class="fas fa-users"></i> 川外乒协会长 & 男单一号</span>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <div class="stat-number">🏆5+</div>
+                <div class="stat-label">省级/全国冠军</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">🔥#1</div>
+                <div class="stat-label">校男单主力</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">🎯2025</div>
+                <div class="stat-label">川渝冠军</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 偶像崇拜 -->
+    <div class="section-title">
+        <i class="fas fa-star"></i>
+        <span>运动偶像 · 精神灯塔</span>
+    </div>
+    <div class="idols-grid">
+        <div class="idol-card"><i class="fab fa-napster"></i><h3>勒布朗·詹姆斯</h3><p>King James · 领袖全能</p></div>
+        <div class="idol-card"><i class="fas fa-basketball-ball"></i><h3>易建联</h3><p>中国长城 · 自律坚韧</p></div>
+        <div class="idol-card"><i class="fas fa-table-tennis"></i><h3>张继科</h3><p>藏獒血性 · 最快大满贯</p></div>
+    </div>
+
+    <!-- 主要竞赛荣誉 -->
+    <div class="section-title">
+        <i class="fas fa-trophy"></i>
+        <span>荣耀战绩 · 高光时刻</span>
+    </div>
+    <div class="achievements-grid">
+        <div class="achievement-item badge-champion"><div class="achievement-year">2025</div><div class="achievement-desc"><i class="fas fa-medal"></i> 川渝高校乒乓球公开赛 <strong>冠军</strong> (男单/团体核心)</div></div>
+        <div class="achievement-item"><div class="achievement-year">2025</div><div class="achievement-desc"><i class="fas fa-medal"></i> 重庆市大学生锦标赛 <strong>混双第五名</strong></div></div>
+        <div class="achievement-item"><div class="achievement-year">2024</div><div class="achievement-desc"><i class="fas fa-medal"></i> 川渝高校乒乓球邀请赛 <strong>第三名</strong></div></div>
+        <div class="achievement-item badge-champion"><div class="achievement-year">2024</div><div class="achievement-desc"><i class="fas fa-medal"></i> 中国乒协会员联赛分站赛 <strong>冠军</strong> (会员联赛)</div></div>
+        <div class="achievement-item"><div class="achievement-year">2024</div><div class="achievement-desc"><i class="fas fa-medal"></i> 重庆市大学生锦标赛 <strong>团体第五名</strong></div></div>
+        <div class="achievement-item badge-champion"><div class="achievement-year">2019</div><div class="achievement-desc"><i class="fas fa-medal"></i> 榆林市青少年U14乒乓球比赛 <strong>冠军</strong> (少年封王)</div></div>
+    </div>
+
+    <!-- 协会/裁判/额外亮点 -->
+    <div class="double-section">
+        <div class="info-panel">
+            <h3><i class="fas fa-table-tennis"></i> 四川外国语大学乒协</h3>
+            <p style="margin-bottom: 0.5rem; font-weight: 600;">🏅 会长 & 男单一号种子</p>
+            <p>带领协会举办校级联赛、川渝交流赛，推动校园乒乓文化。作为校队主力，代表川外征战川渝赛场，2025年登顶川渝高校公开赛冠军。</p>
+            <div style="margin-top: 1rem; background:#f7f9fc; border-radius: 1rem; padding: 0.5rem 1rem;">
+                <i class="fas fa-chart-line"></i> 风格：左手横拍两面弧圈，爆发力强，关键分大心脏。
+            </div>
+        </div>
+        <div class="info-panel">
+            <h3><i class="fas fa-gavel"></i> 国家二级裁判员</h3>
+            <p>执裁经验丰富，熟悉最新乒乓球竞赛规则，多次参与重庆市青少年锦标赛、高校联赛裁判工作，兼具运动员视角与专业判罚素养。</p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                <span style="background:#eef2f7; padding:0.2rem 0.8rem; border-radius:30px;"><i class="fas fa-music"></i> 音乐 · 节奏控</span>
+                <span style="background:#eef2f7; padding:0.2rem 0.8rem; border-radius:30px;"><i class="fas fa-basketball-ball"></i> 篮球 · 全能锋卫</span>
+                <span style="background:#eef2f7; padding:0.2rem 0.8rem; border-radius:30px;"><i class="fas fa-heartbeat"></i> 永不言弃</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 更多故事与座右铭 -->
+    <div class="card" style="background: linear-gradient(115deg, #fff6ea 0%, #ffffff 100%); margin-top: 0.5rem;">
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center;">
+            <div>
+                <h3 style="font-size: 1.5rem;"><i class="fas fa-quote-left" style="color:#e67e22; margin-right: 6px;"></i> 来自黄土高原的乒球赤子</h3>
+                <p style="margin-top: 0.8rem; max-width: 600px;">从榆林到重庆，从U14冠军到川渝高校王者。每天坚持两小时多球训练，兼顾学业与协会管理。<br>
+                偶像的力量让我相信：<strong>“真正的热爱，是在每一次挥拍中超越昨天的自己”</strong>。未来继续冲击更高舞台，为川外争光，为陕西添彩！</p>
+            </div>
+            <div style="text-align: right;">
+                <i class="fas fa-table-tennis" style="font-size: 3.5rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 个人详细成绩表 (简洁时间线补充) -->
+    <div class="section-title" style="margin-top: 1rem;">
+        <i class="fas fa-chart-simple"></i>
+        <span>荣誉全记录</span>
+    </div>
+    <div class="card" style="padding: 1rem 1.5rem;">
+        <ul style="list-style-type: none; display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: space-between;">
+            <li style="flex:1; min-width: 160px;"><i class="fas fa-check-circle" style="color:#e67e22;"></i> 2025 川渝高校乒乓球公开赛 · 冠军🏆</li>
+            <li style="flex:1; min-width: 160px;"><i class="fas fa-check-circle" style="color:#e67e22;"></i> 2025 重庆市大学生锦标赛 · 混双第五</li>
+            <li style="flex:1; min-width: 160px;"><i class="fas fa-check-circle" style="color:#e67e22;"></i> 2024 川渝高校邀请赛 · 季军🥉</li>
+            <li style="flex:1; min-width: 160px;"><i class="fas fa-check-circle" style="color:#e67e22;"></i> 2024 中国乒协会员联赛分站赛 · 冠军🏆</li>
+            <li style="flex:1; min-width: 160px;"><i class="fas fa-check-circle" style="color:#e67e22;"></i> 2024 重庆市大学生团体第五名</li>
+            <li style="flex:1; min-width: 160px;"><i class="fas fa-check-circle" style="color:#e67e22;"></i> 2019 榆林市青少年U14冠军 · 少年成名</li>
+        </ul>
+    </div>
+
+    <!-- 个人格言与社交媒体占位 -->
+    <div class="footer">
+        <div style="margin-bottom: 0.5rem;">
+            <i class="fas fa-table-tennis"></i> 张博文 · 业余健将 | 二级裁判员 | 川外乒协会长 <i class="fas fa-table-tennis"></i>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 20px; margin: 12px 0;">
+            <span><i class="fab fa-weixin"></i> 博文乒乓</span>
+            <span><i class="fab fa-instagram"></i> bowen_tt</span>
+            <span><i class="fas fa-envelope"></i> bowen.ping@sisu.edu.cn</span>
+        </div>
+        <div>© 2025 张博文 | 用热爱定义青春，用银球连接世界</div>
+        <div style="font-size: 0.7rem; margin-top: 0.8rem;">全国乒乓球业余运动健将 · 国家二级裁判员认证</div>
+    </div>
+</div>
+
+<!-- 额外的动态微交互: 鼠标悬浮荣誉卡片 -->
+<script>
+    (function() {
+        // 只为视觉效果增加一丝趣味: 所有成就卡片hover加轻微光效
+        const items = document.querySelectorAll('.achievement-item, .idol-card, .info-panel');
+        items.forEach(el => {
+            el.addEventListener('mouseenter', function(e) {
+                this.style.transition = 'all 0.2s';
+                this.style.boxShadow = '0 12px 22px -12px rgba(0,0,0,0.2)';
+            });
+            el.addEventListener('mouseleave', function(e) {
+                this.style.boxShadow = '';
+            });
+        });
+        // 控制台输出欢迎语
+        console.log("%c🏓 张博文的乒乓人生 | 川渝冠军·川外乒协会长", "color: #e67e22; font-size: 16px; font-weight: bold;");
+    })();
+</script>
+</body>
+</html>
